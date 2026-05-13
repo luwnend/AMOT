@@ -9,8 +9,8 @@ from lib.tracking_utils.io import read_results, unzip_objs
 
 class Evaluator(object):
 
-    def __init__(self, data_root, seq_name, data_type):
-        self.data_root = '/media/jianbo/ioe/UAVdata/VisDrone2019/test-dev/annotations_car'
+    def __init__(self, data_root, seq_name, data_type, annotation_dir=None):
+        self.data_root = annotation_dir or os.path.join(os.path.dirname(data_root), 'annotations')
         self.seq_name = seq_name
         self.data_type = data_type
 
@@ -108,5 +108,5 @@ class Evaluator(object):
     @staticmethod
     def save_summary(summary, filename):
         import pandas as pd
-        writer = pd.ExcelWriter(filename)
-        summary.to_excel(writer)
+        with pd.ExcelWriter(filename) as writer:
+            summary.to_excel(writer)

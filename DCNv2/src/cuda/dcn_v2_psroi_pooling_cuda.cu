@@ -14,7 +14,6 @@
 
 #include <ATen/ATen.h>
 #include <ATen/cuda/CUDAContext.h>
-#include <ATen/ceil_div.h>
 
 #define CUDA_KERNEL_LOOP(i, n)                        \
   for (int i = blockIdx.x * blockDim.x + threadIdx.x; \
@@ -308,7 +307,7 @@ dcn_v2_psroi_pooling_cuda_forward(const at::Tensor &input,
     return std::make_tuple(out, top_count);
   }
 
-  dim3 grid(std::min(at::ceil_div(out_size, 512L), 4096L));
+  dim3 grid(std::min((out_size + 512L - 1) / 512L, 4096L));
   dim3 block(512);
 
   AT_DISPATCH_FLOATING_TYPES(input.scalar_type(), "dcn_v2_psroi_pooling_cuda_forward", [&] {
@@ -381,7 +380,7 @@ dcn_v2_psroi_pooling_cuda_backward(const at::Tensor &out_grad,
     return std::make_tuple(input_grad, trans_grad);
   }
 
-  dim3 grid(std::min(at::ceil_div(out_size, 512L), 4096L));
+  dim3 grid(std::min((out_size + 512L - 1) / 512L, 4096L));
   dim3 block(512);
   cudaStream_t stream = at::cuda::getCurrentCUDAStream();
 

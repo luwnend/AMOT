@@ -103,8 +103,8 @@ std::vector<at::Tensor> dcn_v2_cuda_backward(const at::Tensor &input,
                                              int deformable_group)
 {
 
-    TORCH_CHECK_ARG(input.is_contiguous(), 1, "input tensor has to be contiguous");
-    TORCH_CHECK_ARG(weight.is_contiguous(), 2, "weight tensor has to be contiguous");
+    TORCH_CHECK(input.is_contiguous(), "input tensor has to be contiguous");
+    TORCH_CHECK(weight.is_contiguous(), "weight tensor has to be contiguous");
 
     AT_ASSERTM(input.is_cuda(), "input must be a CUDA tensor");
     AT_ASSERTM(weight.is_cuda(), "weight must be a CUDA tensor");

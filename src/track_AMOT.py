@@ -51,12 +51,13 @@ def eval_seq(opt,
              data_loader,
              data_type,
              result_f_name,
+             seq_name=None,
              save_dir=None,
              show_image=True,
              frame_rate=30):
     if save_dir:
         mkdir_if_missing(save_dir)
-    tracker = MCJDETracker(opt, frame_rate)
+    tracker = MCJDETracker(opt, frame_rate, seq_name=seq_name)
     timer = Timer()
     results_dict = defaultdict(list)
     frame_id = 0
@@ -68,7 +69,7 @@ def eval_seq(opt,
 
         blob = torch.from_numpy(img).unsqueeze(0).to(opt.device)
         timer.tic()
-        online_targets_dict = tracker.update_tracking(blob, img0)
+        online_targets_dict = tracker.update_tracking(blob, img0, img_path=path)
         timer.toc()
         online_tlwhs_dict = defaultdict(list)
         online_ids_dict = defaultdict(list)
@@ -128,6 +129,7 @@ def main(opt,
         result_filename = os.path.join(result_root, '{}.txt'.format(seq))
         frame_rate = 30
         nf, ta, tc = eval_seq(opt, dataloader, data_type, result_filename,
+                              seq_name=seq,
                               save_dir=output_dir, show_image=show_image, frame_rate=frame_rate)
         n_frame += nf
         timer_avgs.append(ta)
@@ -155,7 +157,6 @@ def main(opt,
 
 
 if __name__ == '__main__':
-    os.environ['CUDA_VISIBLE_DEVICES'] = '0'
     opt = opts().init()
 
     if opt.test_visdrone:

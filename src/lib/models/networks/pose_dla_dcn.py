@@ -529,7 +529,7 @@ class DLASeg(nn.Module):
 def get_pose_net(num_layers, heads, head_conv=256, down_ratio=4):
     model = DLASeg(base_name='dla{}'.format(num_layers),
                    heads=heads,
-                   pretrained=True,
+                   pretrained=False,
                    down_ratio=down_ratio,
                    final_kernel=1,  # 最后输出的head层卷积核大小: 这里用1×1的卷积改变输出的通道数
                    last_level=5,

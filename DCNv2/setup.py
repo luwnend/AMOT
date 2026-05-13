@@ -15,21 +15,23 @@ def get_extensions():
     extensions_dir = os.path.join(this_dir, "src")
 
     main_file = glob.glob(os.path.join(extensions_dir, "*.cpp"))
-    source_cpu = glob.glob(os.path.join(extensions_dir, "cpu", "*.cpp"))
+    source_cpu = []
     source_cuda = glob.glob(os.path.join(extensions_dir, "cuda", "*.cu"))
     os.environ["CC"] = "g++"
     sources = main_file + source_cpu
     extension = CppExtension
-    extra_compile_args = {"cxx": []}
+    extra_compile_args = {"cxx": ["-std=c++17"]}
     define_macros = []
 
     
-    if torch.cuda.is_available() and CUDA_HOME is not None:
+    if CUDA_HOME is not None:
         extension = CUDAExtension
         sources += source_cuda
         define_macros += [("WITH_CUDA", None)]
         extra_compile_args["nvcc"] = [
+            "-std=c++17",
             "-DCUDA_HAS_FP16=1",
+            "-DCCCL_IGNORE_DEPRECATED_CPP_DIALECT",
             "-D__CUDA_NO_HALF_OPERATORS__",
             "-D__CUDA_NO_HALF_CONVERSIONS__",
             "-D__CUDA_NO_HALF2_OPERATORS__",

@@ -1,0 +1,22 @@
+# Python/runtime cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Local data and generated artifacts
+data/
+models/
+references/
+reports/
+*.log
+
+# Native/build outputs
+*.so
+build/
+DCNv2/build/
+
+# IDE/editor state
+.idea/
+.vscode/
